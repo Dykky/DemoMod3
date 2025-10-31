@@ -1,15 +1,70 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Scanner input = new Scanner(System.in);
+        KeuanganManager manager = new KeuanganManager();
+        int pilihan;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        do {
+            tampilkanMenu();
+            pilihan = input.nextInt();
+            input.nextLine();
+
+            switch (pilihan) {
+                case 1:
+                    prosesDeskripsi(input, manager);
+                    break;
+
+                case 2:
+                    manager.tampilkanCatatan();
+                    break;
+
+                case 3:
+                    manager.tampilkanCatatan();
+                    hapusCatatan(input, manager);
+                    break;
+
+                case 4:
+                    System.out.printf("Total saldo saat ini: Rp %.2f%n", manager.hitungSaldo());
+                    break;
+
+                case 5:
+                    System.out.println("Terima kasih telah menggunakan sistem ini!");
+                    break;
+
+                default:
+                    System.out.println("Pilihan tidak valid, coba lagi.");
+            }
+
+        } while (pilihan != 5);
+
+        input.close();
+    }
+
+    private static void hapusCatatan(Scanner input, KeuanganManager manager) {
+        System.out.print("Masukkan nomor catatan yang ingin dihapus: ");
+        int index = input.nextInt();
+        input.nextLine();
+        manager.hapusCatatan(index - 1);
+    }
+
+    private static void prosesDeskripsi(Scanner input, KeuanganManager manager) {
+        System.out.print("Masukkan deskripsi: ");
+        String deskripsi = input.nextLine();
+        System.out.print("Masukkan jumlah (gunakan - untuk pengeluaran): ");
+        double jumlah = input.nextDouble();
+        input.nextLine();
+        manager.tambahCatatan(new CatatanKeuangan(deskripsi, jumlah));
+    }
+
+    private static void tampilkanMenu() {
+        System.out.println("\n=== SISTEM CATATAN KEUANGAN HARIAN ===");
+        System.out.println("1. Tambah Catatan");
+        System.out.println("2. Lihat Semua Catatan");
+        System.out.println("3. Hapus Catatan");
+        System.out.println("4. Lihat Total Saldo");
+        System.out.println("5. Keluar");
+        System.out.print("Pilih menu: ");
     }
 }
